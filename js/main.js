@@ -81,14 +81,9 @@ function eliminarUltimoEjercicio(lista) {
 function buscarEjercicio(lista) {
     let buscado = prompt("Que ejercicio queres consultar?")
     if (buscado !== null) {
-        let encontrado = null
-        for (let i = 0; i < lista.length; i++) {
-            if (lista[i].nombre.toLowerCase() === buscado.trim().toLowerCase()) {
-                encontrado = lista[i]
-                break
-            }
-        }
-        if (encontrado !== null) {
+        let encontrado = lista.find(ej => ej.nombre.toLowerCase() === buscado.trim().toLowerCase())
+
+        if (encontrado !== undefined) {
             alert("Encontrado: " + encontrado.nombre +
                 "\n Series: " + encontrado.series +
                 "\n Reps: " + encontrado.repeticiones +
@@ -104,12 +99,15 @@ function reemplazarEjercicio(lista) {
     let viejo = prompt("Que ejercicio queres reemplazar?")
     if (viejo !== null) {
         let posicion = -1
-        for (let i = 0; i < lista.length; i++) {
-            if (lista[i].nombre.toLowerCase() === viejo.trim().toLowerCase()) {
+        let i = 0
+
+        for (const ej of lista) {
+            if (ej.nombre.toLowerCase() === viejo.trim().toLowerCase()) {
                 posicion = i
-                break
             }
+            i = i + 1
         }
+
         if (posicion !== -1) {
             let nuevoNombre = prompt("Por cual queres reemplazar a " + viejo + "?")
             if (nuevoNombre !== null && nuevoNombre.trim() !== "") {
@@ -123,6 +121,40 @@ function reemplazarEjercicio(lista) {
         } else {
             alert("El ejercicio " + viejo + " no existe en la rutina.")
         }
+    }
+}
+
+function filtrarEjerciciosPorPeso(lista) {
+    let entrada = prompt("Ingresa el peso minimo en kg para filtrar:")
+    if (entrada !== null) {
+        let pesoMinimo = parseFloat(entrada)
+
+        if (!isNaN(pesoMinimo)) {
+            let resultado = lista.filter(ej => ej.peso >= pesoMinimo)
+
+            if (resultado.length > 0) {
+                let mensaje = "=== EJERCICIOS CON " + pesoMinimo + " KG O MAS ===\n"
+                for (const ej of resultado) {
+                    mensaje += ej.nombre + " - Peso: " + ej.peso + " kg\n"
+                }
+                alert(mensaje)
+            } else {
+                alert("No hay ejercicios con peso igual o mayor a " + pesoMinimo + " kg.")
+            }
+        } else {
+            alert("Por favor, ingresa un numero valido.")
+        }
+    }
+}
+
+function verNombreDeRutina(lista) {
+    if (lista.length > 0) {
+        let soloNombres = lista.map(ej => ej.nombre)
+
+        let mensaje = "=== LISTA RAPIDA DE EJERCICIO ===\n - " + soloNombres.join("\n - ")
+        alert(mensaje)
+    } else {
+        alert("La rutina esta vacia.")
     }
 }
 
@@ -143,45 +175,52 @@ while (continuar) {
         "6. Eliminar ultimo ejercicio \n" +
         "7. Buscar ejercicio \n" +
         "8. Reemplaza un ejercicio\n" +
-        "9. Salir"
+        "9. Filtrar ejercicios por peso \n" +
+        "10. Ver lista rapida de nombres \n" +
+        "11. Salir"
     )
 
-    if (opcion === null || opcion === "9") {
-        alert("Gracias por entrenar, " + nombre + "! Resumen final:" + totalHoras + " hs y " + totalXP + " XP.")
+    if (opcion === null || opcion === "11") {
+        alert("Gracias por entrenar, " + nombre + "! Resumen final: " + totalHoras + " hs y " + totalXP + " XP.")
         continuar = false
-        break
-    }
+    } else {
 
-    switch (opcion) {
-        case "1":
-            registrarEntrenamiento()
-            break
-        case "2":
-            alert("Llevas entrenadas un total de " + totalHoras + " horas.")
-            break
-        case "3":
-            alert("XP Acumulada: " + totalXP + " / " + goalXP + " XP. \n" + "Estado: " + evaluarProgreso(totalXP, goalXP))
-            break
-        case "4":
-            mostrarRutina(ejercicios)
-            break
-        case "5":
-            agregarEjercicioInicio(ejercicios)
-            break
-        case "6":
-            eliminarUltimoEjercicio(ejercicios)
-            break
-        case "7":
-            buscarEjercicio(ejercicios)
-            break
-        case "8":
-            reemplazarEjercicio(ejercicios)
-            break
+        switch (opcion) {
+            case "1":
+                registrarEntrenamiento()
+                break
+            case "2":
+                alert("Llevas entrenadas un total de " + totalHoras + " horas.")
+                break
+            case "3":
+                alert("XP Acumulada: " + totalXP + " / " + goalXP + " XP. \n" + "Estado: " + evaluarProgreso(totalXP, goalXP))
+                break
+            case "4":
+                mostrarRutina(ejercicios)
+                break
+            case "5":
+                agregarEjercicioInicio(ejercicios)
+                break
+            case "6":
+                eliminarUltimoEjercicio(ejercicios)
+                break
+            case "7":
+                buscarEjercicio(ejercicios)
+                break
+            case "8":
+                reemplazarEjercicio(ejercicios)
+                break
+            case "9":
+                filtrarEjerciciosPorPeso(ejercicios)
+                break
+            case "10":
+                verNombreDeRutina(ejercicios)
+                break
 
-        default:
-            alert("Opcion no valida.")
-            break
+            default:
+                alert("Opcion no valida.")
+                break
+        }
     }
 }
 console.log(nombre + ", obtuviste " + totalXP + " XP esta semana")
-
