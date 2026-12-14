@@ -5,15 +5,61 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="./css/styles.css">
-    <!-- JS -->
+    <!-- JS con defer para ejecutar luego de cargar el DOM -->
     <script defer src="./js/main.js"></script>
 
-    <title>Training grounds| Inicio</title>
+    <title>Training grounds | Inicio</title>
 </head>
 
 <body>
-    
+    <header>
+        <h1> Training Grounds - Panel de Rutinas</h1>
+    </header>
 
+    <main class="contenedor-principal">
+        <!-- Barra de busqueda/filtro en tiempo real (Evento de teclado)-->
+        <section class="seccion-busqueda">
+            <label for="input-busqueda">Buscar ejercicio por nombre:</label>
+            <input type="text" id="input-busqueda" placeholder="Ej: Sentadillas, Press...">
+        </section>
+
+        <!-- Formulario para agregar ejercicios (Evento click/submit)-->
+        <section class="seccion-formulario">
+            <h2>Agregar Nuevo Ejercicio</h2>
+            <form id="form-ejercicio">
+                <div class="campo">
+                    <label for="nombre">Nombre</label>
+                    <input type="text" id="nombre" required placeholder="Ej: Peso Muerto">
+                </div>
+
+                <div class="campo">
+                    <label for="series">Series</label>
+                    <input type="number" id="series" required min="1" placeholder="Ej: 4">
+                </div>
+
+                <div class="campo">
+                    <label for="repeticiones">Repeticiones:</label>
+                    <input type="number" id="repeticiones" required min="1" placeholder="Ej: 10">
+                </div>
+
+                <div class="campo">
+                    <label for="peso">Peso (kg)</label>
+                    <input type="number" id="peso" required min="0" placeholder="Ej: 80">
+                </div>
+                <button type="submit" id="btn-agregar">Agregar a la Rutina</button>
+            </form>
+            <!-- Mensaje de estado visual en el DOM (reemplaze de alert)-->
+            <p id="mensaje-estado" class="mensaje"> </p>
+        </section>
+        <!-- Contenedor dinamico donde JS renderizara las cards-->
+        <section class="seccion-rutina">
+            <h2> Ejercicios en tu Rutina</h2>
+            <div id="contenedor-ejercicios" class="grilla-cards">
+                <!-- Se llena dinamicamente desde JS-->
+            </div>
+
+        </section>
+    </main>
 </body>
 
 </html>

@@ -1,0 +1,14 @@
+.btn-eliminar {
+    background-color: #dc3545;
+    color: #ffffff;
+    border:none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.btn-eliminar:hover {
+    background-color: #bd2130;
+}
